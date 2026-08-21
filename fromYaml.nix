@@ -20,6 +20,7 @@
     singleQuotedString = "[[:space:]]*'([^']*)'[[:space:]]*";
     doubleQuotedString = ''[[:space:]]*"([^"]*)"[[:space:]]*'';
     abbreviatedList = ''[[:space:]]*\[(.*)][[:space:]]*'';
+    noLeadingSpacesValue = "[[:space:]]*(.*)";
     parseAbbreviatedListContent = c: map parseValue (l.splitString "," c);
   in
     if is singleQuotedString then
@@ -29,7 +30,7 @@
     else if is abbreviatedList then
       parseAbbreviatedListContent (contentOf abbreviatedList)
     else
-      value;
+      contentOf noLeadingSpacesValue;
 
   parse = text: let
     lines = l.splitString "\n" text;
